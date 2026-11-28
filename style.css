@@ -1,0 +1,443 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #d9cdb0, #ccb996);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.card {
+    max-width: 1200px;
+    width: 100%;
+    background: #f6efe0;
+    border-radius: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    padding: 1.5rem 1.2rem 2rem;
+    transition: 0.30s;
+}
+
+/* ---------- cabeçalho ---------- */
+.cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #dccdb4;
+    padding-bottom: 0.8rem;
+    gap: 0.8rem;
+}
+
+.titulo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #3b2e1e;
+}
+
+.nav-meses {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #e7ddcc;
+    padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+    border-radius: 60px;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nav-meses button {
+    background: transparent;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.2rem;
+    color: #4d3e2a;
+    transition: 0.15s;
+    border-radius: 30px;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+.nav-meses button:hover {
+    background: #cbbca5;
+    color: #1f160e;
+}
+
+.nav-meses span {
+    font-weight: 600;
+    font-size: 1rem;
+    min-width: 100px;
+    text-align: center;
+    color: #2f2416;
+}
+
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #2f2416;
+}
+
+.legenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.legenda .abrev {
+    display: none; /* só aparece no celular */
+}
+
+.legenda i {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cor-amarelo { background: #f9e25e; }
+.cor-azul    { background: #7bb3ff; }
+.cor-verde   { background: #74d68c; }
+.cor-folga   { background: #d0dae8; }
+
+/* ---------- calendário ---------- */
+.calendario-scroll {
+    width: 100%;
+    overflow: hidden;
+}
+
+.grid-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: .3rem;
+    width: 100%;
+}
+
+.dia-semana {
+    font-weight: 600;
+    color: #3f3221;
+    background: #e7ddcc;
+    padding: 0.5rem 0.2rem;
+    text-align: center;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    letter-spacing: 0.2px;
+}
+
+.celula {
+    background: #fcf7ed;
+    border-radius: 18px;
+    padding: 0.4rem 0.15rem 0.3rem;
+    min-height: 100px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    border: 1px solid #dccdb4;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    transition: 0.25s;
+}
+
+.celula.vazio {
+    background: transparent;
+    border: 1px dashed #cbbca5;
+    box-shadow: none;
+    min-height: 60px;
+}
+
+.celula.hoje {
+    background: #fff6d6;
+    border: 3px solid #d38b00;
+}
+
+.celula.hoje .numero-dia {
+    background: #d38b00;
+    color: #fff;
+}
+
+.numero-dia {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #2f2416;
+    background: rgba(255, 248, 235, 0.5);
+    padding: 0.05rem 0.5rem;
+    border-radius: 40px;
+    margin-bottom: 3px;
+}
+
+/* ---------- balões dos times ---------- */
+.time-badge {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    padding: 3px 8px;
+    border-radius: 40px;
+    width: 100%;
+    margin-top: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    text-align: center;
+    line-height: 1.15;
+    min-height: 34px;
+    overflow: hidden;
+}
+
+.time-badge.time-amarelo { background: #f9e25e; }
+.time-badge.time-azul    { background: #7bb3ff; }
+.time-badge.time-verde   { background: #74d68c; }
+
+.time-badge.time-amarelo .nome-time { color: #8B7500; font-weight: 800; }
+.time-badge.time-azul .nome-time    { color: #003b87; font-weight: 800; }
+.time-badge.time-verde .nome-time   { color: #006b2d; font-weight: 800; }
+
+.time-badge.time-folga {
+    background: #ece7dc;
+    border: 1px solid #d7bcbc;
+}
+
+.time-badge.time-folga .texto-folga {
+    color: #d10000;
+    font-weight: 800;
+}
+
+/* texto curto só no celular */
+.estado .curto { display: none; }
+
+/* ---------- rodapé ---------- */
+.footer-info {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 20px;
+    background: #ede3d2;
+    border: 1px solid #d4c3aa;
+    flex-wrap: wrap;
+}
+
+.footer-info strong { font-weight: 600; }
+
+.footer-info .atual {
+    background: #4d3e2a;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.footer-creditos {
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #d4c3aa;
+    text-align: center;
+    font-size: .80rem;
+    color: #5b4b38;
+    line-height: 1.6;
+}
+
+.footer-creditos a {
+    color: #2f2416;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.footer-creditos a:hover {
+    color: #0b65c2;
+    text-decoration: underline;
+}
+
+@media (hover: hover) {
+    .celula:hover { transform: translateY(-3px); }
+}
+
+/* ==========================================================
+   CELULAR — cabe na tela, sem arrastar para os lados
+   e sem rolar para baixo
+   ========================================================== */
+@media (max-width: 700px) {
+    html, body {
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
+    body {
+        display: block;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .card {
+        height: 100vh;
+        height: 100dvh;
+        max-width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        padding: 8px 8px 6px;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+        padding-left: calc(env(safe-area-inset-left, 0px) + 8px);
+        padding-right: calc(env(safe-area-inset-right, 0px) + 8px);
+    }
+
+    /* cabeçalho compacto */
+    .cabecalho {
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        margin-bottom: 6px;
+        padding-bottom: 6px;
+    }
+    .titulo-area {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 6px;
+    }
+    h1 { font-size: 1.15rem; white-space: nowrap; }
+    .nav-meses { align-self: auto; padding: 2px 4px; }
+    .nav-meses button { width: 40px; height: 40px; font-size: 20px; }
+    .nav-meses span { min-width: 104px; font-size: .9rem; white-space: nowrap; }
+
+    .legenda {
+        justify-content: center;
+        gap: 2px 10px;
+        font-size: .68rem;
+    }
+    .legenda span { gap: 4px; white-space: nowrap; }
+    .legenda i { width: 11px; height: 11px; }
+    .legenda .abrev { display: inline-flex; font-weight: 700; }
+
+    /* calendário ocupa o espaço que sobra */
+    .calendario-scroll {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+    }
+    .grid-calendario {
+        flex: 1 1 auto;
+        margin-top: 0;
+        gap: 3px;
+        grid-template-rows: auto;
+        grid-auto-rows: minmax(0, 1fr);
+    }
+    .dia-semana {
+        font-size: .62rem;
+        padding: .25rem 0;
+        border-radius: 10px;
+    }
+
+    .celula {
+        min-height: 0;
+        padding: 2px 1px;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: none;
+    }
+    .celula.vazio { min-height: 0; }
+    .celula.hoje { border-width: 2px; }
+    .celula:hover { transform: none; }
+
+    .numero-dia {
+        flex: 0 0 auto;
+        font-size: .7rem;
+        line-height: 1.2;
+        padding: 0 .3rem;
+        margin-bottom: 1px;
+    }
+
+    /* 3 faixas coloridas que dividem a altura da célula */
+    .time-badge {
+        flex: 1 1 0;
+        min-height: 0;
+        margin-top: 1px;
+        padding: 0 1px;
+        flex-wrap: nowrap;
+        font-size: .54rem;
+        letter-spacing: 0;
+        line-height: 1;
+        border-radius: 8px;
+    }
+    .time-badge .nome-time { display: none; }   /* a cor já identifica o time */
+    .estado .longo { display: none; }
+    .estado .curto { display: inline; }
+    .time-badge .estado { color: #2f2416; font-weight: 800; }
+    .time-badge.time-folga .texto-folga { color: #d10000; }
+
+    /* rodapé compacto */
+    .footer-info {
+        flex: 0 0 auto;
+        margin-top: 6px;
+        padding: 6px 8px;
+        gap: 4px;
+        border-radius: 14px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        font-size: .72rem;
+    }
+    .footer-status {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        width: 100%;
+    }
+    .footer-info .atual {
+        display: block;
+        font-size: .62rem;
+        padding: 4px 8px;
+        border-radius: 12px;
+        width: 100%;
+        line-height: 1.3;
+    }
+    .footer-creditos {
+        margin-top: 4px;
+        padding-top: 4px;
+        font-size: .64rem;
+        line-height: 1.35;
+    }
+    .footer-creditos p { margin: 0; }
+}
+
+@media (max-width: 360px) {
+    h1 { font-size: 1rem; }
+    .nav-meses span { min-width: 90px; font-size: .8rem; }
+    .time-badge { font-size: .5rem; }
+}
